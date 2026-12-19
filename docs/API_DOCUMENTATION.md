@@ -201,7 +201,44 @@ Returns statistics including:
 - Critical issues.
 - High-priority issues.
 
-## 9. Error Handling
+## 9. Notification APIs
+
+All notification endpoints require authentication.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/notifications` | Retrieve notifications for the authenticated user |
+| PUT | `/notifications/:id/read` | Mark a notification as read |
+| PUT | `/notifications/read-all` | Mark all notifications as read |
+
+Notifications are generated for relevant application events, such as issue assignments.
+
+## 10. Messaging and Real-Time Chat
+
+DevTrace supports project group communication using Socket.IO.
+
+### Message REST APIs
+
+All message endpoints require authentication.
+
+Document the exact HTTP routes and request formats from the implemented message routes.
+
+### Real-Time Communication
+
+Socket.IO provides real-time project group messaging.
+
+- Authenticated users connect using JWT authentication.
+- Users communicate within project chat rooms.
+- Messages are delivered to connected project participants.
+- Chat messages are persisted in MongoDB.
+
+## 11. My Tasks
+
+DevTrace provides a My Tasks feature that retrieves issues assigned to the authenticated user.
+
+The endpoint and request details should match the implemented issue routes and controller.
+
+## 12. Error Handling
 
 API responses use HTTP status codes to indicate success or failure.
 
@@ -217,7 +254,7 @@ API responses use HTTP status codes to indicate success or failure.
 
 Error responses contain a success indicator and an explanatory message.
 
-## 10. Security
+## 13. Security
 
 - Passwords are hashed using bcryptjs.
 - JWT is used for authentication.
@@ -225,6 +262,6 @@ Error responses contain a success indicator and an explanatory message.
 - User passwords are excluded from user-list responses.
 - Project and comment operations enforce access checks.
 
-## 11. Notes
+## 14. Notes
 
 This document describes the implemented API structure. Request validation, response fields and access restrictions should be checked against the final source code before release.

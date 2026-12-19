@@ -68,13 +68,45 @@ DevTrace was manually tested to verify the functionality of its frontend, backen
 | Dashboard statistics | Project and issue totals displayed | Passed |
 | MongoDB integration | Data retrieved from Atlas | Passed |
 
-## 9. Responsive UI Testing
+
+## 9. My Tasks Testing
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Retrieve assigned tasks | Tasks assigned to the logged-in user displayed | Passed |
+| Update task status | Task status updated successfully | Passed |
+
+## 10. Notification Testing
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Receive notification | Relevant notification created | Passed |
+| View notifications | Notifications displayed | Passed |
+| Mark notification as read | Notification marked as read | Passed |
+| Mark all as read | All notifications marked as read | Passed |
+
+## 11. Real-Time Chat Testing
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Connect to project chat | Socket connection established | Passed |
+| Send message | Message delivered to chat participants | Passed |
+| Receive message | New message displayed in real time | Passed |
+| Message persistence | Messages stored in MongoDB | Passed |
+
+## 12. Email Notification Testing
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Assign issue to developer | Assignment email sent successfully | Passed |
+
+## 13. Responsive UI Testing
 
 The application was inspected using Chrome Developer Tools at different viewport sizes, including desktop, tablet and mobile dimensions.
 
 The mobile layout was reviewed for navigation accessibility, content visibility and horizontal overflow.
 
-## 10. Known Limitations and Future Improvements
+## 14. Known Limitations and Future Improvements
 
 - Frontend filtering currently operates on the issues loaded by the page.
 - Server-side pagination is not yet connected to the frontend.
@@ -82,7 +114,7 @@ The mobile layout was reviewed for navigation accessibility, content visibility 
 - Automated test coverage can be expanded.
 - Real-time notifications can be added in a future version.
 
-## 11. Testing Summary
+## 15. Testing Summary
 
 The main application workflows were manually tested, including authentication, project management, issue management, developer assignment, comments, activity tracking and logout.
 
