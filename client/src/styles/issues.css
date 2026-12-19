@@ -1,0 +1,238 @@
+
+.issues-page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.issues-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.issues-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.issues-table th {
+  text-align: left;
+  padding: 16px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.issues-table td {
+  padding: 17px 16px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 13px;
+  color: #475569;
+}
+
+.issues-table td strong {
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.issues-table td p {
+  margin-top: 5px;
+  color: #94a3b8;
+  font-size: 12px;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priority.low {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.priority.medium {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.priority.high {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.priority.critical {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.issue-status.open {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.issue-status.in_progress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.issue-status.resolved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.issue-status.closed {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+@media (max-width: 600px) {
+  .issues-table th,
+  .issues-table td {
+    padding: 12px;
+  }
+}
+.issue-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delete-button {
+  color: #dc2626;
+}
+
+.delete-button:hover {
+  background: #fef2f2;
+}
+
+.delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Comments modal */
+
+.comments-modal {
+  max-width: 600px;
+  width: 100%;
+}
+
+.comments-list {
+  max-height: 350px;
+  overflow-y: auto;
+  margin: 20px 0;
+}
+
+.empty-comments {
+  text-align: center;
+  padding: 35px 15px;
+  color: #777;
+}
+
+.empty-comments svg {
+  margin-bottom: 10px;
+}
+
+.comment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-content strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.comment-content p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.comment-content small {
+  color: #888;
+  font-size: 12px;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  resize: vertical;
+  font: inherit;
+}
+
+.comment-form button {
+  align-self: flex-end;
+}
+
+/* Issue search and filters */
+
+.issue-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 12px;
+  flex-wrap: wrap;
+}
+
+.issue-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 220px;
+  padding: 0 12px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.issue-search svg {
+  color: #888;
+  flex-shrink: 0;
+}
+
+.issue-search input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+}
+
+.issue-filters select {
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+.filter-result-count {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 18px;
+}

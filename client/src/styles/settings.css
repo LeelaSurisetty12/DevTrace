@@ -1,0 +1,82 @@
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.settings-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  max-width: 700px;
+}
+
+.settings-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.settings-card-heading h2,
+.logout-card h2 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.settings-card-heading p,
+.logout-card p {
+  color: #777;
+  font-size: 14px;
+}
+
+.profile-detail {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #eee;
+}
+
+.profile-detail svg {
+  color: #64748b;
+}
+
+.profile-detail div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-detail small {
+  color: #777;
+}
+
+.profile-detail strong {
+  font-size: 14px;
+}
+
+.logout-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 17px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #b91c1c;
+}
