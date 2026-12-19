@@ -26,22 +26,42 @@ dotenv.config();
 const app = express();
 const httpServer = http.createServer(app);
 
+// Allowed frontend URLs:
+// Local: http://localhost:5173
+// Production: Your deployed Vercel URL
+// Multiple URLs can be separated by commas in CLIENT_URL.
+const allowedOrigins = (
+  process.env.CLIENT_URL || "http://localhost:5173"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests without an Origin header, such as Postman.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Not allowed by CORS"));
+  },
+  credentials: true
+};
+
+// Socket.IO configuration
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.CLIENT_URL,
-    methods: ["GET", "POST"],
-    credentials: true
+    ...corsOptions,
+    methods: ["GET", "POST"]
   }
 });
 
-app.use(cors({
-  origin: process.env.CLIENT_URL,
-  credentials: true
-}));
-
+// Express middleware
+app.use(cors(corsOptions));
 app.use(express.json());
 
-// Existing API routes
+// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/projects", projectRoutes);
@@ -52,6 +72,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/messages", messageRoutes);
 
+// API health check
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -59,7 +80,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Authenticate Socket.IO connections
+// Socket.IO authentication middleware
 io.use(async (socket, next) => {
   try {
     const token = socket.handshake.auth?.token;
@@ -84,11 +105,11 @@ io.use(async (socket, next) => {
   }
 });
 
-// Real-time chat events
+// Real-time project chat
 io.on("connection", (socket) => {
   console.log(`User connected to chat: ${socket.user.name}`);
 
-  // Join a project chat room
+  // Join project chat room
   socket.on("joinProject", async (projectId) => {
     try {
       const project = await Project.findById(projectId);
@@ -105,27 +126,37 @@ io.on("connection", (socket) => {
         );
 
       if (!isMember) {
-        socket.emit("chatError", "You are not a member of this project");
+        socket.emit(
+          "chatError",
+          "You are not a member of this project"
+        );
         return;
       }
 
       socket.join(projectId);
 
-      console.log(`${socket.user.name} joined project chat: ${projectId}`);
+      console.log(
+        `${socket.user.name} joined project chat: ${projectId}`
+      );
     } catch (error) {
+      console.error("Join project chat error:", error.message);
       socket.emit("chatError", "Unable to join project chat");
     }
   });
 
-  // Send a real-time project message
-  socket.on("sendMessage", async ({ projectId, message }) => {
+  // Send project message
+  socket.on("sendMessage", async ({ projectId, message } = {}) => {
     try {
       if (
+        typeof projectId !== "string" ||
         typeof message !== "string" ||
         !message.trim() ||
-        message.length > 2000
+        message.trim().length > 2000
       ) {
-        socket.emit("chatError", "Message must contain 1 to 2000 characters");
+        socket.emit(
+          "chatError",
+          "Message must contain 1 to 2000 characters"
+        );
         return;
       }
 
@@ -143,7 +174,10 @@ io.on("connection", (socket) => {
         );
 
       if (!isMember || !socket.rooms.has(projectId)) {
-        socket.emit("chatError", "You are not authorized to send messages here");
+        socket.emit(
+          "chatError",
+          "You are not authorized to send messages here"
+        );
         return;
       }
 
@@ -168,6 +202,7 @@ io.on("connection", (socket) => {
   });
 });
 
+// Start server
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
